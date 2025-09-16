@@ -1,0 +1,26 @@
+[
+  [
+    101,
+    {
+      "spi": 101,
+      "destinationIP": "203.0.113.55",
+      "protocol": "ESP",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-an7992d20s5",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-m1jhyi335vs"
+    }
+  ],
+  [
+    301,
+    {
+      "spi": 301,
+      "destinationIP": "203.0.113.55",
+      "protocol": "ESP",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-3ngxfgyuscw",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-zkrnkaijm4"
+    }
+  ]
+]
