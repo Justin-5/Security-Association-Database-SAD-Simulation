@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAD Simulation Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+            border: 1px solid #30363d;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .code-snippet {
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 0.85em;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+        
+        .code-snippet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-pills .nav-link {
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #238636 0%, #2ea043 100%);
+            box-shadow: 0 4px 16px rgba(35, 134, 54, 0.3);
+        }
+        
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #30363d;
+            transform: translateX(4px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #238636 0%, #2ea043 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(35, 134, 54, 0.2);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(35, 134, 54, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #da3633 0%, #f85149 100%);
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(218, 54, 51, 0.4);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0969da 0%, #1f6feb 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(31, 111, 235, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(31, 111, 235, 0.4);
+        }
+        
+        .btn-outline-light {
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-control, .form-select {
+            background-color: #0d1117;
+            border: 2px solid #30363d;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #238636;
+            box-shadow: 0 0 0 0.2rem rgba(35, 134, 54, 0.25);
+        }
+        
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .table th {
+            background: linear-gradient(135deg, #21262d 0%, #30363d 100%);
+            border: none;
+            padding: 16px;
+            font-weight: 600;
+        }
+        
+        .table td {
+            padding: 16px;
+            border-color: #30363d;
+        }
+        
+        .badge {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #161b22 0%, #21262d 100%) !important;
+            border-bottom: 2px solid #30363d;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .operation-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .operation-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .function-card {
+            background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .function-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7d8590;
+        }
+        
+        .search-input {
+            padding-left: 48px !important;
+        }
+        
+        /* Custom Modal Styles */
+        .custom-modal {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid #30363d;
+            padding: 24px;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid #30363d;
+            padding: 24px;
+        }
+        
+        .sa-info-card {
+            background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .danger-icon {
+            color: #f85149;
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-shield-alt me-2"></i>SAD Simulation Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="hero-section p-5 mb-5 rounded-4">
+            <div class="container-fluid py-4">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-database me-3 text-success"></i>
+                    Security Association Database (SAD)
+                </h1>
+                <p class="col-md-10 fs-5 mb-4">This project provides an interactive simulation of a Security Association Database (SAD), a fundamental component in IPsec-based Virtual Private Networks (VPNs). It demonstrates how a network device stores and manages the parameters required for secure communication channels.</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-lightbulb me-2 text-warning"></i>Importance and Need</h5>
+                        <p>In modern networking, data privacy and integrity are paramount. IPsec protocols (AH and ESP) provide security at the network layer, but they require a structured way to manage cryptographic keys, algorithms, and connection details.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-graduation-cap me-2 text-info"></i>Educational Value</h5>
+                        <p>This simulation helps students, developers, and network engineers visualize and understand core IPsec concepts without needing complex physical or virtual network hardware.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operation Selection -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="mb-4"><i class="fas fa-cogs me-2"></i>SAD Operations</h2>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <button class="btn btn-success" onclick="showSection('add')">
+                        <i class="fas fa-plus me-2"></i>Add Security Association
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('list')">
+                        <i class="fas fa-list me-2"></i>List All SAs
+                    </button>
+                    <button class="btn btn-outline-light" onclick="showSection('search')">
+                        <i class="fas fa-search me-2"></i>Search SAs
+                    </button>
+                    <button class="btn btn-outline-light" onclick="showSection('functions')">
+                        <i class="fas fa-code me-2"></i>View Code Functions
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add SA Section -->
+        <div id="add-section" class="operation-section">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">
+                                <i class="fas fa-plus-circle me-2 text-success"></i>Add New Security Association
+                            </h3>
+                            <form id="add-sa-form">
+                                <div class="mb-4">
+                                    <label for="spi" class="form-label">
+                                        <i class="fas fa-hashtag me-2"></i>SPI (Security Parameters Index)
+                                    </label>
+                                    <input type="number" class="form-control" id="spi" required placeholder="e.g., 101">
+                                    <div class="form-text">Unique identifier for the Security Association</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="destinationIP" class="form-label">
+                                        <i class="fas fa-globe me-2"></i>Destination IP Address
+                                    </label>
+                                    <input type="text" class="form-control" id="destinationIP" required placeholder="e.g., 192.168.1.100">
+                                    <div class="form-text">Target IP address for the secure tunnel</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="protocol" class="form-label">
+                                        <i class="fas fa-shield-alt me-2"></i>IPSec Protocol
+                                    </label>
+                                    <select class="form-select" id="protocol">
+                                        <option value="ESP">ESP (Encapsulating Security Payload)</option>
+                                        <option value="AH">AH (Authentication Header)</option>
+                                    </select>
+                                    <div class="form-text">ESP provides encryption + authentication, AH provides authentication only</div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-plus me-2"></i>Create Security Association
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="function-card">
+                        <h4><i class="fas fa-code me-2 text-success"></i>Add Function Explained</h4>
+                        <p class="mb-3">The <code>createSA()</code> function validates input parameters and creates a new Security Association:</p>
+                        <pre class="code-snippet"><code>async createSA(params: CreateSAParams): Promise&lt;SecurityAssociation&gt; {
+  // 1. Validate SPI uniqueness
+  if (this.sads.has(params.spi)) {
+    throw new Error('SA with this SPI already exists');
+  }
+  
+  // 2. Generate cryptographic keys
+  const encryptionKey = this.generateKey();
+  const authenticationKey = this.generateKey();
+  
+  // 3. Create SA object with all parameters
+  const newSA: SecurityAssociation = {
+    spi: params.spi,
+    destinationIP: params.destinationIP,
+    protocol: params.protocol,
+    encryptionAlgorithm: 'AES-256-CBC',
+    encryptionKey,
+    authenticationAlgorithm: 'HMAC-SHA256',
+    authenticationKey
+  };
+  
+  // 4. Store in memory and persist to disk
+  this.sads.set(newSA.spi, newSA);
+  await this.repository.save(this.sads);
+  
+  return newSA;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- List SA Section -->
+        <div id="list-section" class="operation-section">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">
+                                <i class="fas fa-list me-2 text-primary"></i>Active Security Associations
+                            </h3>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th><i class="fas fa-hashtag me-2"></i>SPI</th>
+                                            <th><i class="fas fa-globe me-2"></i>Destination IP</th>
+                                            <th><i class="fas fa-shield-alt me-2"></i>Protocol</th>
+                                            <th><i class="fas fa-lock me-2"></i>Encryption</th>
+                                            <th><i class="fas fa-key me-2"></i>Auth Algorithm</th>
+                                            <th><i class="fas fa-cogs me-2"></i>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sa-table-body">
+                                        <% sas.forEach(sa => { %>
+                                        <tr>
+                                            <td><strong><%= sa.spi %></strong></td>
+                                            <td><%= sa.destinationIP %></td>
+                                            <td><span class="badge bg-<%= sa.protocol === 'ESP' ? 'success' : 'info' %>"><%= sa.protocol %></span></td>
+                                            <td><small><%= sa.encryptionAlgorithm %></small></td>
+                                            <td><small><%= sa.authenticationAlgorithm %></small></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-danger" onclick="removeSA('<%= sa.spi %>')">
+                                                    <i class="fas fa-trash me-1"></i>Remove
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mt-4">
+                    <div class="function-card">
+                        <h4><i class="fas fa-code me-2 text-primary"></i>List Function Explained</h4>
+                        <p class="mb-3">The <code>listSAs()</code> function retrieves all Security Associations from memory:</p>
+                        <pre class="code-snippet"><code>listSAs(): SecurityAssociation[] {
+  // Convert Map values to array for easy iteration
+  const allSAs = Array.from(this.sads.values());
+  
+  // Sort by SPI for consistent ordering
+  return allSAs.sort((a, b) => a.spi - b.spi);
+}
+
+// Usage in web server:
+app.get('/api/sas', (req, res) => {
+  const allSAs = sadManager.listSAs();
+  res.json(allSAs); // Return as JSON for frontend
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search SA Section -->
+        <div id="search-section" class="operation-section">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">
+                                <i class="fas fa-search me-2 text-warning"></i>Search Security Associations
+                            </h3>
+                            <div class="search-container mb-4">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="form-control search-input" id="search-input" placeholder="Search by SPI, IP address, or protocol...">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Filter by Protocol:</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="protocol-filter" id="filter-all" value="all" checked>
+                                    <label class="btn btn-outline-light" for="filter-all">All</label>
+                                    
+                                    <input type="radio" class="btn-check" name="protocol-filter" id="filter-esp" value="ESP">
+                                    <label class="btn btn-outline-success" for="filter-esp">ESP</label>
+                                    
+                                    <input type="radio" class="btn-check" name="protocol-filter" id="filter-ah" value="AH">
+                                    <label class="btn btn-outline-info" for="filter-ah">AH</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="performSearch()">
+                                <i class="fas fa-search me-2"></i>Search SAs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="function-card">
+                        <h4><i class="fas fa-code me-2 text-warning"></i>Search Function Explained</h4>
+                        <p class="mb-3">The search functionality filters SAs based on multiple criteria:</p>
+                        <pre class="code-snippet"><code>// Frontend search implementation
+function performSearch() {
+  const query = document.getElementById('search-input').value.toLowerCase();
+  const protocolFilter = document.querySelector('input[name="protocol-filter"]:checked').value;
+  
+  // Get all SAs from server
+  fetch('/api/sas')
+    .then(response => response.json())
+    .then(sas => {
+      // Filter by search query
+      let filtered = sas.filter(sa => {
+        const matchesQuery = 
+          sa.spi.toString().includes(query) ||
+          sa.destinationIP.toLowerCase().includes(query) ||
+          sa.protocol.toLowerCase().includes(query);
+        
+        const matchesProtocol = 
+          protocolFilter === 'all' || sa.protocol === protocolFilter;
+        
+        return matchesQuery && matchesProtocol;
+      });
+      
+      // Update table with filtered results
+      updateSearchResults(filtered);
+    });
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-3">Search Results</h4>
+                            <div id="search-results">
+                                <p class="text-muted text-center">Enter search criteria and click "Search SAs" to see results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Functions Section -->
+        <div id="functions-section" class="operation-section">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h4><i class="fas fa-trash me-2 text-danger"></i>Remove Function</h4>
+                        <p>The <code>deleteSA()</code> function removes a Security Association by SPI:</p>
+                        <pre class="code-snippet"><code>async deleteSA(spi: number): Promise&lt;boolean&gt; {
+  // Check if SA exists
+  if (!this.sads.has(spi)) {
+    return false; // SA not found
+  }
+  
+  // Remove from memory
+  this.sads.delete(spi);
+  
+  // Persist changes to disk
+  await this.repository.save(this.sads);
+  
+  return true; // Successfully deleted
+}
+
+// API endpoint implementation:
+app.delete('/api/sas/:spi', async (req, res) => {
+  const spi = parseInt(req.params.spi, 10);
+  const success = await sadManager.deleteSA(spi);
+  
+  if (success) {
+    res.json({ message: 'SA deleted successfully' });
+  } else {
+    res.status(404).json({ message: 'SA not found' });
+  }
+});</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h4><i class="fas fa-database me-2 text-info"></i>Persistence Layer</h4>
+                        <p>The repository handles data persistence to JSON file:</p>
+                        <pre class="code-snippet"><code>export class SARepository {
+  private dbPath = path.join(process.cwd(), 'sad.json');
+  
+  async load(): Promise&lt;Map&lt;number, SecurityAssociation&gt;&gt; {
+    try {
+      // Read JSON file
+      const fileContent = await fs.readFile(this.dbPath, 'utf-8');
+      const data = JSON.parse(fileContent);
+      
+      // Convert array back to Map
+      return new Map(data);
+    } catch (error) {
+      // File doesn't exist, start with empty database
+      return new Map();
+    }
+  }
+  
+  async save(sads: Map&lt;number, SecurityAssociation&gt;): Promise&lt;void&gt; {
+    // Convert Map to array for JSON serialization
+    const data = Array.from(sads.entries());
+    const jsonString = JSON.stringify(data, null, 2);
+    
+    // Write to file
+    await fs.writeFile(this.dbPath, jsonString, 'utf-8');
+  }
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h4><i class="fas fa-server me-2 text-success"></i>Web Server Setup</h4>
+                        <p>Express server configuration with EJS templating:</p>
+                        <pre class="code-snippet"><code>async function startServer() {
+  const app = express();
+  
+  // Middleware setup
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
+  
+  // Template engine
+  app.set('view engine', 'ejs');
+  app.set('views', path.join(process.cwd(), 'views'));
+  
+  // Static files
+  app.use(express.static(path.join(process.cwd(), 'public')));
+  
+  // Initialize SAD Manager
+  const sadManager = await SADManager.create();
+  
+  // Routes
+  app.get('/', (req, res) => {
+    const allSAs = sadManager.listSAs();
+    res.render('index', { sas: allSAs });
+  });
+  
+  // Start server
+  app.listen(3000, () => {
+    console.log('🚀 Server running at http://localhost:3000');
+  });
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h4><i class="fas fa-key me-2 text-warning"></i>Key Generation</h4>
+                        <p>Automatic cryptographic key generation for SAs:</p>
+                        <pre class="code-snippet"><code>private generateKey(): string {
+  // Generate random key for demonstration
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  
+  for (let i = 0; i < 15; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  
+  return `enc-key-${result}`;
+}
+
+// Keys are automatically generated when creating SA:
+const newSA: SecurityAssociation = {
+  spi: params.spi,
+  destinationIP: params.destinationIP,
+  protocol: params.protocol,
+  encryptionAlgorithm: 'AES-256-CBC',
+  encryptionKey: this.generateKey(),
+  authenticationAlgorithm: 'HMAC-SHA256',
+  authenticationKey: this.generateKey()
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Remove Confirmation Modal -->
+    <div class="modal fade custom-modal" id="removeModal" tabindex="-1" aria-labelledby="removeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="removeModalLabel">
+                        <i class="fas fa-exclamation-triangle me-2 text-warning"></i>
+                        Confirm Security Association Removal
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="danger-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="mb-3">Are you sure you want to remove this Security Association?</h4>
+                    <p class="text-muted mb-4">This action cannot be undone. The SA will be permanently deleted from the database.</p>
+                    
+                    <div class="sa-info-card" id="saInfoCard">
+                        <!-- SA details will be populated here -->
+                    </div>
+                    
+                    <div class="alert alert-warning d-flex align-items-center" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <div>
+                            <strong>Warning:</strong> Removing this SA will terminate the secure tunnel and may disrupt network communications.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </button>
+                    <button type="button" class="btn btn-danger" id="confirmRemoveBtn">
+                        <i class="fas fa-trash me-2"></i>Remove Security Association
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentSAs = [];
+
+        // Show different sections
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.operation-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            // If showing list section, refresh the table
+            if (sectionName === 'list') {
+                refreshTable();
+            }
+        }
+
+        // Function to refresh the SA table with the latest data
+        const refreshTable = async () => {
+            try {
+                const response = await fetch('/api/sas');
+                const sas = await response.json();
+                currentSAs = sas;
+                
+                const tableBody = document.getElementById('sa-table-body');
+                tableBody.innerHTML = ''; // Clear existing table rows
+                
+                if (sas.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted"><i class="fas fa-inbox me-2"></i>No active SAs in the database.</td></tr>';
+                } else {
+                    sas.forEach(sa => {
+                        const protocolClass = sa.protocol === 'ESP' ? 'success' : 'info';
+                        const row = `<tr>
+                            <td><strong>${sa.spi}</strong></td>
+                            <td>${sa.destinationIP}</td>
+                            <td><span class="badge bg-${protocolClass}">${sa.protocol}</span></td>
+                            <td><small>${sa.encryptionAlgorithm}</small></td>
+                            <td><small>${sa.authenticationAlgorithm}</small></td>
+                            <td>
+                                <button class="btn btn-sm btn-danger" onclick="removeSA(${sa.spi})">
+                                    <i class="fas fa-trash me-1"></i>Remove
+                                </button>
+                            </td>
+                        </tr>`;
+                        tableBody.insertAdjacentHTML('beforeend', row);
+                    });
+                }
+            } catch (error) {
+                console.error('Error refreshing table:', error);
+            }
+        };
+
+        // Event listener for adding a new SA
+        document.getElementById('add-sa-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const spi = document.getElementById('spi').value;
+            const destinationIP = document.getElementById('destinationIP').value;
+            const protocol = document.getElementById('protocol').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/sas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ spi, destinationIP, protocol })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message);
+                }
+
+                // Success notification
+                showNotification('Security Association created successfully!', 'success');
+                document.getElementById('add-sa-form').reset();
+                
+                // If list section is active, refresh it
+                if (document.getElementById('list-section').classList.contains('active')) {
+                    refreshTable();
+                }
+            } catch (error) {
+                showNotification(`Error: ${error.message}`, 'error');
+            } finally {
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Function to show remove confirmation modal
+        const removeSA = async (spi) => {
+            // Find the SA details
+            const sa = currentSAs.find(sa => sa.spi == spi);
+            if (!sa) {
+                // If not in current list, fetch from server
+                try {
+                    const response = await fetch('/api/sas');
+                    const allSAs = await response.json();
+                    const foundSA = allSAs.find(sa => sa.spi == spi);
+                    if (foundSA) {
+                        showRemoveModal(foundSA);
+                    } else {
+                        showNotification('Security Association not found', 'error');
+                    }
+                } catch (error) {
+                    showNotification('Error fetching SA details', 'error');
+                }
+            } else {
+                showRemoveModal(sa);
+            }
+        };
+
+        // Show the custom remove modal with SA details
+        function showRemoveModal(sa) {
+            const modal = new bootstrap.Modal(document.getElementById('removeModal'));
+            const saInfoCard = document.getElementById('saInfoCard');
+            const confirmBtn = document.getElementById('confirmRemoveBtn');
+            
+            // Populate SA details in the modal
+            const protocolClass = sa.protocol === 'ESP' ? 'success' : 'info';
+            const protocolIcon = sa.protocol === 'ESP' ? 'shield-alt' : 'key';
+            
+            saInfoCard.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-hashtag me-2 text-primary"></i>
+                            <strong>SPI:</strong>
+                            <span class="ms-2 badge bg-primary">${sa.spi}</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-globe me-2 text-info"></i>
+                            <strong>Destination:</strong>
+                            <span class="ms-2">${sa.destinationIP}</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-${protocolIcon} me-2 text-${protocolClass === 'success' ? 'success' : 'info'}"></i>
+                            <strong>Protocol:</strong>
+                            <span class="ms-2 badge bg-${protocolClass}">${sa.protocol}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-lock me-2 text-warning"></i>
+                            <strong>Encryption:</strong>
+                            <span class="ms-2 small">${sa.encryptionAlgorithm}</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-key me-2 text-secondary"></i>
+                            <strong>Auth:</strong>
+                            <span class="ms-2 small">${sa.authenticationAlgorithm}</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calendar me-2 text-muted"></i>
+                            <strong>Status:</strong>
+                            <span class="ms-2 badge bg-success">Active</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Set up the confirm button click handler
+            confirmBtn.onclick = async () => {
+                const originalText = confirmBtn.innerHTML;
+                confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Removing...';
+                confirmBtn.disabled = true;
+                
+                try {
+                    const response = await fetch(`/api/sas/${sa.spi}`, { method: 'DELETE' });
+                    if (response.ok) {
+                        modal.hide();
+                        showNotification(`Security Association ${sa.spi} removed successfully!`, 'success');
+                        
+                        // Refresh tables in all sections
+                        if (document.getElementById('list-section').classList.contains('active')) {
+                            refreshTable();
+                        }
+                        if (document.getElementById('search-section').classList.contains('active')) {
+                            performSearch();
+                        }
+                    } else {
+                        throw new Error('Failed to remove SA');
+                    }
+                } catch (error) {
+                    showNotification(`Error: ${error.message}`, 'error');
+                } finally {
+                    confirmBtn.innerHTML = originalText;
+                    confirmBtn.disabled = false;
+                }
+            };
+            
+            modal.show();
+        }
+
+        // Search functionality
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const protocolFilter = document.querySelector('input[name="protocol-filter"]:checked').value;
+            
+            fetch('/api/sas')
+                .then(response => response.json())
+                .then(sas => {
+                    // Filter by search query and protocol
+                    let filtered = sas.filter(sa => {
+                        const matchesQuery = 
+                            sa.spi.toString().includes(query) ||
+                            sa.destinationIP.toLowerCase().includes(query) ||
+                            sa.protocol.toLowerCase().includes(query) ||
+                            sa.encryptionAlgorithm.toLowerCase().includes(query);
+                        
+                        const matchesProtocol = 
+                            protocolFilter === 'all' || sa.protocol === protocolFilter;
+                        
+                        return matchesQuery && matchesProtocol;
+                    });
+                    
+                    updateSearchResults(filtered);
+                })
+                .catch(error => {
+                    console.error('Search error:', error);
+                    showNotification('Error performing search', 'error');
+                });
+        }
+
+        // Update search results display
+        function updateSearchResults(sas) {
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (sas.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-search fa-3x mb-3"></i>
+                        <p>No Security Associations found matching your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let resultsHTML = `
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-hashtag me-2"></i>SPI</th>
+                                <th><i class="fas fa-globe me-2"></i>Destination IP</th>
+                                <th><i class="fas fa-shield-alt me-2"></i>Protocol</th>
+                                <th><i class="fas fa-lock me-2"></i>Encryption</th>
+                                <th><i class="fas fa-cogs me-2"></i>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            sas.forEach(sa => {
+                const protocolClass = sa.protocol === 'ESP' ? 'success' : 'info';
+                resultsHTML += `
+                    <tr>
+                        <td><strong>${sa.spi}</strong></td>
+                        <td>${sa.destinationIP}</td>
+                        <td><span class="badge bg-${protocolClass}">${sa.protocol}</span></td>
+                        <td><small>${sa.encryptionAlgorithm}</small></td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="removeSA(${sa.spi})">
+                                <i class="fas fa-trash me-1"></i>Remove
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            resultsHTML += `
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3">
+                    <small class="text-muted">Found ${sas.length} Security Association${sas.length !== 1 ? 's' : ''}</small>
+                </div>
+            `;
+            
+            resultsContainer.innerHTML = resultsHTML;
+        }
+
+        // Real-time search as user types
+        document.getElementById('search-input').addEventListener('input', function() {
+            if (this.value.length >= 2 || this.value.length === 0) {
+                performSearch();
+            }
+        });
+
+        // Protocol filter change
+        document.querySelectorAll('input[name="protocol-filter"]').forEach(radio => {
+            radio.addEventListener('change', performSearch);
+        });
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize - show add section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('add');
+        });
+    </script>
+</body>
+</html>
