@@ -1,6 +1,31 @@
-# SAD Simulation - CLI & Web Interface
+# Security Association Database (SAD) Simulation
 
-A comprehensive Security Association Database (SAD) simulation for IPSec protocols, featuring both Command Line Interface (CLI) and modern Web Interface options. This project demonstrates the management of Security Associations (SAs) with persistent JSON-based storage and educational code explanations.
+An interactive educational tool for learning about IPSec Security Association Databases. Features a modern web interface with sidebar navigation, allowing users to explore SAD concepts, understand the project objectives, and interact with a fully functional SAD simulation.
+
+## Overview
+
+This project provides hands-on experience with Security Association Database management through:
+
+- **Educational Content**: Learn what SADs are and why they're essential for network security
+- **Interactive Simulation**: Create, view, search, and delete Security Associations
+- **Code Examples**: View the actual implementation code with detailed explanations
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+
+## Quick Start Guide
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the web server
+npm run start:web
+
+# 3. Open your browser
+# Navigate to: http://localhost:3000
+
+# 4. Stop the server (when done)
+# Press: Ctrl+C
+```
 
 ## Features
 
@@ -32,64 +57,123 @@ A comprehensive Security Association Database (SAD) simulation for IPSec protoco
 
 ## Prerequisites
 
-Before running this project, make sure you have the following installed:
+Before running this project, ensure you have the following installed:
 
-- **Node.js** (version 16 or higher)
+- **Node.js** (version 16 or higher) - [Download here](https://nodejs.org/)
 - **npm** (comes with Node.js)
 
-## Installation
+To check if you have Node.js and npm installed:
 
-1. **Clone the repository**:
+```bash
+node --version
+npm --version
+```
 
-   ```bash
-   git clone <your-repository-url>
-   cd sad-cli-simulation
-   ```
+## Quick Start
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+### 1. Clone or Download the Project
 
-## Usage
+```bash
+git clone <your-repository-url>
+cd Security-Association-Database-SAD-Simulation
+```
 
-You can use this application in two ways:
+Or download and extract the ZIP file, then navigate to the project folder.
 
-### 🌐 **Web Interface (Recommended)**
+### 2. Install Dependencies
 
-Start the web server:
+Run this command in the project directory:
+
+```bash
+npm install
+```
+
+This will install all required packages:
+
+- **express** - Web server framework
+- **ejs** - Template engine for rendering HTML
+- **typescript** - TypeScript compiler
+- **ts-node** - TypeScript execution engine
+- **commander** - CLI framework
+- **@playwright/test** - Testing framework (for running tests)
+
+### 3. Start the Application
+
+**Web Interface (Recommended):**
 
 ```bash
 npm run start:web
 ```
 
-Then open your browser and navigate to: **http://localhost:3000**
+Then open your browser and go to: **http://localhost:3000**
 
-**Web Interface Features:**
+**CLI Interface:**
 
-- **Dashboard**: Overview of the SAD system with educational content
-- **Add SAs**: User-friendly form with input validation and helpful hints
-- **List SAs**: Interactive table that appears on-demand with detailed SA information
-- **Search SAs**: Real-time search with protocol filtering (ESP/AH/All)
-- **Remove SAs**: Custom confirmation modal with SA details before deletion
-- **Code Examples**: Interactive tabs showing implementation details for each function
+```bash
+npm start
+```
 
-**To stop the web server:** Press `Ctrl+C` in the terminal
+This will show available CLI commands.
 
-### 💻 **CLI Interface**
+## Using the Web Interface
 
-The CLI supports the following commands:
+### Starting the Server
+
+```bash
+npm run start:web
+```
+
+The server will start at **http://localhost:3000**
+
+You should see:
+
+```
+💾 Database loaded successfully.
+🚀 Server is running at http://localhost:3000
+```
+
+### Navigating the Interface
+
+The web interface features a **sidebar navigation** with three tabs:
+
+#### 📚 Introduction Tab
+
+Learn about Security Association Databases:
+
+- What is a SAD?
+- Why SADs are needed for network security
+- Key concepts and terminology
+
+#### ℹ️ Project Info Tab
+
+Understand the project:
+
+- Project description and educational focus
+- Project aims and learning objectives
+- How the simulation helps you learn
+
+#### 🖥️ SAD Simulation Tab
+
+Interactive simulation features:
+
+- **Add Security Association**: Create new SAs with custom parameters
+- **List All SAs**: View all stored Security Associations in a table
+- **Search SAs**: Filter SAs by SPI, IP address, protocol, or algorithm
+- **View Code Functions**: See the actual implementation code
+- **Remove SAs**: Delete Security Associations with confirmation
+
+### Stopping the Server
+
+Press `Ctrl+C` in the terminal where the server is running.
+
+## CLI Interface (Alternative)
+
+If you prefer command-line interaction, the CLI supports these commands:
 
 ### Add a Security Association
 
 ```bash
-npx ts-node src/index.ts add --spi <number> --dest <ip-address> --proto <ESP|AH>
-```
-
-**Example**:
-
-```bash
-npx ts-node src/index.ts add --spi 101 --dest 203.0.113.55 --proto ESP
+npx ts-node src/index.ts add --spi 101 --dest 192.168.1.100 --proto ESP
 ```
 
 ### List All Security Associations
@@ -101,190 +185,198 @@ npx ts-node src/index.ts list
 ### Get a Specific Security Association
 
 ```bash
-npx ts-node src/index.ts get <spi>
-```
-
-**Example**:
-
-```bash
 npx ts-node src/index.ts get 101
 ```
 
 ### Remove a Security Association
 
 ```bash
-npx ts-node src/index.ts remove <spi>
-```
-
-**Example**:
-
-```bash
 npx ts-node src/index.ts remove 101
 ```
 
-### Help
+### Show Help
 
 ```bash
 npx ts-node src/index.ts --help
 ```
 
-## Example Workflows
+## Step-by-Step Tutorial
 
-### 🌐 **Web Interface Workflow**
+### Getting Started with the Web Interface
 
-1. **Start the web server:**
+1. **Start the server:**
 
    ```bash
    npm run start:web
    ```
 
-2. **Open your browser** and go to `http://localhost:3000`
+2. **Open your browser** and navigate to `http://localhost:3000`
 
-3. **Add a Security Association:**
+3. **Explore the Introduction tab** (default view):
 
-   - Click "Add Security Association"
-   - Fill in SPI (e.g., 101), Destination IP (e.g., 203.0.113.55), and Protocol (ESP/AH)
-   - Click "Create Security Association"
+   - Read about what a SAD is
+   - Understand why SADs are needed
+   - Learn key concepts
 
-4. **View all SAs:**
+4. **Check out the Project Info tab**:
 
-   - Click "List All SAs" to see the interactive table
-   - View detailed information including encryption algorithms and keys
+   - Understand the educational goals
+   - See what you'll learn from this simulation
 
-5. **Search for specific SAs:**
+5. **Switch to the SAD Simulation tab** to interact with the system:
 
-   - Click "Search SAs"
-   - Enter search criteria or use protocol filters
-   - Results update in real-time as you type
+### Working with Security Associations
 
-6. **Remove an SA:**
+**Add a Security Association:**
 
-   - Click the "Remove" button next to any SA
-   - Review SA details in the custom confirmation modal
-   - Confirm deletion
+1. Click "Add Security Association" button
+2. Fill in the form:
+   - **SPI**: Enter a unique number (e.g., 101)
+   - **Destination IP**: Enter an IP address (e.g., 192.168.1.100)
+   - **Protocol**: Select ESP or AH
+3. Click "Create Security Association"
+4. See success notification
 
-7. **Learn the code:**
-   - Click "View Code Functions" to see detailed explanations
-   - Browse through Add, List, Remove, and Search function implementations
+**View All Security Associations:**
 
-### 💻 **CLI Workflow**
+1. Click "List All SAs" button
+2. Browse the table showing all SAs with details:
+   - SPI, Destination IP, Protocol
+   - Encryption algorithm and key
+   - Authentication algorithm and key
 
-Here's a complete example demonstrating all CLI features:
+**Search for Specific SAs:**
 
-```bash
-# Add a new SA for a VPN tunnel
-npx ts-node src/index.ts add --spi 101 --dest 203.0.113.55 --proto ESP
-# Output: 💾 Database loaded successfully.
-#         ✅ Success: SA with SPI 101 has been created and saved.
+1. Click "Search SAs" button
+2. Enter search criteria (SPI, IP, algorithm)
+3. Filter by protocol (ESP, AH, or All)
+4. Results update in real-time
 
-# Add another SA for a different connection
-npx ts-node src/index.ts add --spi 202 --dest 198.51.100.12 --proto AH
-# Output: 💾 Database loaded successfully.
-#         ✅ Success: SA with SPI 202 has been created and saved.
+**Remove a Security Association:**
 
-# List all SAs (now shows persistent data!)
-npx ts-node src/index.ts list
-# Output: 💾 Database loaded successfully.
-#         [Table showing both SAs with all details]
+1. In the SA list, click "Remove" button next to any SA
+2. Review the SA details in the confirmation modal
+3. Click "Yes, Delete SA" to confirm
+4. See success notification
 
-# Get details for a specific SA
-npx ts-node src/index.ts get 101
-# Output: 💾 Database loaded successfully.
-#         ✅ SA Found: [Full SA details]
+**View Implementation Code:**
 
-# Remove an SA
-npx ts-node src/index.ts remove 202
-# Output: 💾 Database loaded successfully.
-#         ✅ Success: SA with SPI 202 has been deleted and saved.
-
-# Verify removal - list again
-npx ts-node src/index.ts list
-# Output: 💾 Database loaded successfully.
-#         [Table showing only SA 101]
-```
+1. Click "View Code Functions" button
+2. Browse through different function implementations
+3. Read detailed code explanations
 
 ## Project Structure
 
 ```
-sad-cli-simulation/
-├── src/
-│   ├── index.ts          # Main CLI entry point with async initialization
-│   ├── server.ts         # Express web server with REST API endpoints
-│   ├── models.ts         # Data models and interfaces
-│   ├── sad-manager.ts    # Core business logic with persistence
-│   └── sa-repository.ts  # JSON file-based data persistence layer
-├── views/
-│   └── index.ejs         # Web interface template with interactive dashboard
-├── public/               # Static assets directory (CSS, JS, images)
-├── package.json          # Project dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-├── sad.json             # Auto-generated database file (created after first use)
-└── README.md            # This file
+Security-Association-Database-SAD-Simulation/
+├── src/                      # Source code
+│   ├── index.ts              # CLI entry point
+│   ├── server.ts             # Web server (Express.js)
+│   ├── models.ts             # Data models and interfaces
+│   ├── sad-manager.ts        # Business logic for SAD operations
+│   └── sa-repository.ts      # Data persistence layer (JSON)
+├── views/                    # Web interface templates
+│   └── index.ejs             # Main web page with sidebar navigation
+├── tests/                    # Automated tests
+│   ├── tab-navigation.spec.ts
+│   ├── sad-simulation-functionality.spec.ts
+│   ├── visual-consistency.spec.ts
+│   └── responsive-design.spec.ts
+├── public/                   # Static assets (empty, for future use)
+├── node_modules/             # Installed dependencies (auto-generated)
+├── package.json              # Project configuration and dependencies
+├── package-lock.json         # Dependency lock file
+├── tsconfig.json             # TypeScript configuration
+├── playwright.config.ts      # Test configuration
+├── sad.json                  # Database file (auto-created)
+└── README.md                 # This file
 ```
 
-## Technical Details
+## Technologies Used
 
-### Data Models
+### Backend
 
-- **IPSecProtocol**: Enum supporting ESP and AH protocols
-- **SecurityAssociation**: Interface defining SA structure with SPI, destination IP, protocol, and cryptographic parameters
+- **Node.js** - JavaScript runtime
+- **TypeScript** - Type-safe JavaScript
+- **Express.js** - Web server framework
+- **EJS** - Template engine for HTML rendering
 
-### Key Components
+### Frontend
 
-- **SADManager**: Manages Security Associations with persistent storage capabilities
-- **SARepository**: Handles JSON file-based persistence with async operations
-- **CLI Commands**: Built using Commander.js with full async/await support
-- **Web Server**: Express.js server with REST API endpoints and EJS templating
-- **Interactive UI**: Modern web interface with Bootstrap 5, Font Awesome icons, and custom CSS
-- **TypeScript**: Full type safety and modern JavaScript features
+- **Bootstrap 5** - CSS framework for responsive design
+- **Font Awesome 6** - Icon library
+- **Custom CSS** - Dark theme with gradients and animations
+- **Vanilla JavaScript** - Tab navigation and interactivity
 
-### Storage & Persistence
+### Testing
 
-- **JSON Database**: Data is stored in `sad.json` file in the project root
-- **Automatic Loading**: Database is loaded automatically when the application starts
-- **Automatic Saving**: Changes are automatically saved after create/delete operations
-- **Data Format**: SAs are stored as JSON array of [SPI, SecurityAssociation] pairs for efficient Map serialization
+- **Playwright** - End-to-end testing framework
 
-### Important Notes
+### Data Storage
 
-- **Persistent Storage**: Data persists between command executions via JSON file
-- **Auto-Generated Keys**: Encryption and authentication keys are automatically generated for demonstration purposes
-- **Validation**: Input validation ensures SPI is numeric and protocol is either ESP or AH
-- **Async Operations**: All database operations are asynchronous for better performance
-- **Error Handling**: Graceful handling of missing database files (starts with empty database)
+- **JSON File** - Simple, human-readable persistence (`sad.json`)
 
-## Development
+## Key Features
 
-### Available Scripts
+### Responsive Design
+
+- Works on desktop, tablet, and mobile devices
+- Sidebar adapts to screen size
+- Touch-friendly interface on mobile
+
+### Educational Content
+
+- Introduction to SAD concepts
+- Project objectives and learning goals
+- Interactive code examples with explanations
+
+### Persistent Storage
+
+- Data saved automatically to `sad.json`
+- Survives server restarts
+- Easy to backup and restore
+
+### User-Friendly Interface
+
+- Modern dark theme
+- Smooth animations and transitions
+- Clear visual feedback
+- Confirmation dialogs for destructive actions
+
+## Available Commands
+
+### Running the Application
 
 ```bash
-# Start the web interface (recommended)
+# Start web interface (recommended)
 npm run start:web
 
-# Start the CLI interface
-npm run start
-
-# Build the TypeScript project
-npx tsc
-
-# Run tests
-npm test
+# Start CLI interface
+npm start
 ```
 
-### Web Interface Screenshots
+### Testing
 
-The web interface includes:
+```bash
+# Run all tests
+npm test
 
-- **Modern Dashboard** with gradient backgrounds and smooth animations
-- **Interactive Code Tabs** showing implementation details
-- **Real-time Search** with protocol filtering
-- **Custom Confirmation Modals** for SA removal
-- **Responsive Design** that works on all devices
-- **Toast Notifications** for user feedback
+# Run tests with UI
+npm run test:ui
 
-### Lint and Format
+# Run tests in headed mode (see browser)
+npm run test:headed
+```
 
-The project uses TypeScript strict mode for enhanced type safety.
+### Development
+
+```bash
+# Compile TypeScript
+npx tsc
+
+# Run TypeScript directly
+npx ts-node src/server.ts
+```
 
 ## Contributing
 
@@ -298,14 +390,16 @@ The project uses TypeScript strict mode for enhanced type safety.
 
 ISC License
 
-## Database File
+## Data Storage
 
-The application creates a `sad.json` file in the project root to store Security Associations. This file:
+The application stores Security Associations in a `sad.json` file in the project root.
 
-- **Auto-created**: Generated automatically on first SA creation
-- **Human-readable**: JSON format with pretty formatting (2-space indentation)
-- **Portable**: Can be backed up, shared, or migrated easily
-- **Recoverable**: If deleted, application starts with empty database
+### Database File Characteristics:
+
+- **Auto-created**: Generated automatically on first use
+- **Human-readable**: JSON format with 2-space indentation
+- **Portable**: Easy to backup, share, or migrate
+- **Recoverable**: If deleted, starts with empty database
 
 ### Example Database Content:
 
@@ -315,7 +409,7 @@ The application creates a `sad.json` file in the project root to store Security 
     101,
     {
       "spi": 101,
-      "destinationIP": "203.0.113.55",
+      "destinationIP": "192.168.1.100",
       "protocol": "ESP",
       "encryptionAlgorithm": "AES-256-CBC",
       "encryptionKey": "enc-key-abc123",
@@ -326,33 +420,121 @@ The application creates a `sad.json` file in the project root to store Security 
 ]
 ```
 
-## Educational Value
+## Troubleshooting
 
-This project serves as an excellent learning tool for:
+### Port Already in Use
 
-- **Network Security Students**: Understanding IPSec SA management concepts
-- **Developers**: Learning full-stack development with Node.js, Express, and modern web technologies
-- **System Administrators**: Grasping VPN and network security fundamentals
-- **Educators**: Teaching network security concepts with hands-on examples
+If you see an error that port 3000 is already in use:
 
-### Code Learning Features
+**Option 1:** Stop the other application using port 3000
 
-The web interface includes detailed explanations of:
+**Option 2:** Change the port in `src/server.ts`:
 
-- **Add Function**: SA creation with validation and key generation
-- **List Function**: Data retrieval and display formatting
-- **Remove Function**: Safe deletion with confirmation
-- **Search Function**: Real-time filtering and query processing
-- **Persistence Layer**: JSON file storage and data management
-- **Web Server Setup**: Express.js configuration and routing
+```typescript
+const PORT = 3001; // Change from 3000 to 3001
+```
 
-## Security Note
+### Dependencies Not Installing
 
-This is a simulation tool for educational purposes. In production environments:
+If `npm install` fails:
 
-- Cryptographic keys should be generated using secure methods
-- Sensitive data should be encrypted at rest
-- Access controls should be implemented
-- Audit logging should be enabled
-- HTTPS should be used for web interfaces
-- Input sanitization should be enhanced
+1. Make sure you have Node.js 16 or higher:
+
+   ```bash
+   node --version
+   ```
+
+2. Clear npm cache and try again:
+
+   ```bash
+   npm cache clean --force
+   npm install
+   ```
+
+3. Delete `node_modules` and `package-lock.json`, then reinstall:
+   ```bash
+   rm -rf node_modules package-lock.json  # On Windows: rmdir /s node_modules & del package-lock.json
+   npm install
+   ```
+
+### TypeScript Errors
+
+If you see TypeScript compilation errors:
+
+```bash
+npx tsc --noEmit
+```
+
+This will show any type errors without generating files.
+
+### Database Issues
+
+If the database seems corrupted:
+
+1. Stop the server
+2. Delete `sad.json`
+3. Restart the server (a new empty database will be created)
+
+## Learning Objectives
+
+By using this simulation, you will:
+
+1. **Understand SAD Concepts**: Learn what Security Association Databases are and their role in IPSec
+2. **Explore SA Parameters**: See what information is stored in each Security Association
+3. **Practice CRUD Operations**: Create, Read, Update, and Delete Security Associations
+4. **View Implementation Code**: Understand how SAD operations are implemented in TypeScript
+5. **Experience Full-Stack Development**: See how frontend and backend work together
+
+## Who Is This For?
+
+- **Students** learning network security and cryptography
+- **Developers** interested in VPN and IPSec implementations
+- **Educators** teaching network security concepts
+- **Anyone** curious about how secure network communications work
+
+## Important Notes
+
+### Educational Purpose
+
+This is a **learning tool**, not a production security system. It uses:
+
+- Simplified cryptographic implementations
+- JSON file storage (not production-grade)
+- Auto-generated keys for demonstration
+
+### Production Considerations
+
+In real-world systems:
+
+- Use proper cryptographic libraries
+- Implement secure key generation and storage
+- Use encrypted databases
+- Add authentication and authorization
+- Enable audit logging
+- Use HTTPS for web interfaces
+
+## Contributing
+
+Contributions are welcome! To contribute:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+ISC License - See LICENSE file for details
+
+## Support
+
+If you encounter issues or have questions:
+
+1. Check the [Troubleshooting](#troubleshooting) section
+2. Review the code comments in the source files
+3. Open an issue on the repository
+
+## Acknowledgments
+
+This project was created as an educational tool to help students and professionals understand Security Association Database concepts in a hands-on, interactive way.

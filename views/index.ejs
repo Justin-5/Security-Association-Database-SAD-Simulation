@@ -153,11 +153,21 @@
             background: linear-gradient(135deg, #161b22 0%, #21262d 100%) !important;
             border-bottom: 2px solid #30363d;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            height: 60px;
         }
         
         .navbar-brand {
             font-size: 1.5rem;
             font-weight: 700;
+        }
+        
+        body {
+            padding-top: 60px;
         }
         
         .operation-section {
@@ -282,6 +292,418 @@
         .function-card .code-snippet {
             flex: 1;
         }
+        
+        /* Sidebar Navigation Styles */
+        .sidebar-nav {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 280px;
+            height: calc(100vh - 60px);
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border-right: 1px solid #30363d;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .sidebar-header h5 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #c9d1d9;
+        }
+        
+        .sidebar-tabs {
+            list-style: none;
+            padding: 16px 0;
+            margin: 0;
+        }
+        
+        .sidebar-tab {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #8b949e;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-tab i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .sidebar-tab:hover:not(.active) {
+            background-color: #30363d;
+            color: #c9d1d9;
+        }
+        
+        .sidebar-tab.active {
+            background: linear-gradient(135deg, #238636 0%, #2ea043 100%);
+            color: #ffffff;
+            border-left-color: #2ea043;
+            font-weight: 600;
+        }
+        
+        .sidebar-tab.active i {
+            color: #ffffff;
+        }
+        
+        /* Responsive Sidebar Styles */
+        @media (max-width: 992px) {
+            .sidebar-nav {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                border-right: none;
+                border-bottom: 1px solid #30363d;
+                z-index: 1000;
+            }
+            
+            body {
+                padding-top: 120px;
+            }
+            
+            .sidebar-tabs {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 8px 0;
+            }
+            
+            .sidebar-tab {
+                flex: 1;
+                justify-content: center;
+                padding: 12px 8px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                text-align: center;
+            }
+            
+            .sidebar-tab.active {
+                border-left: none;
+                border-bottom-color: #2ea043;
+            }
+            
+            .sidebar-tab span {
+                display: none;
+            }
+            
+            .sidebar-tab i {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Content Panel Styles */
+        .content-panel {
+            display: none;
+            margin-left: 280px;
+            padding: 20px;
+            min-height: calc(100vh - 60px);
+            width: calc(100% - 280px);
+            transition: margin-left 0.3s ease, width 0.3s ease;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .content-panel.active {
+            display: block;
+        }
+        
+        /* Responsive Design for Content Panels */
+        @media (max-width: 992px) {
+            .content-panel {
+                margin-left: 0;
+                width: 100%;
+                padding: 16px;
+            }
+            
+            .intro-section {
+                padding: 24px 20px;
+            }
+            
+            .intro-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .intro-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .intro-section p,
+            .intro-section ul {
+                font-size: 1rem;
+            }
+            
+            .intro-section .component-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 12px;
+            }
+            
+            .intro-section .component-item {
+                padding: 16px;
+            }
+            
+            .intro-section .component-item h4 {
+                font-size: 1rem;
+            }
+            
+            .intro-section .component-item p {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .content-panel {
+                padding: 12px;
+            }
+            
+            .intro-section {
+                padding: 20px 16px;
+                margin-bottom: 16px;
+            }
+            
+            .intro-section h2 {
+                font-size: 1.3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .intro-section h3 {
+                font-size: 1.1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            
+            .intro-section p,
+            .intro-section ul {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+            
+            .intro-section .highlight-box {
+                padding: 16px;
+                margin: 16px 0;
+            }
+            
+            .intro-section .component-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .intro-section .component-item {
+                padding: 16px;
+            }
+            
+            .intro-section .component-item h4 {
+                font-size: 0.95rem;
+            }
+            
+            .intro-section .component-item p {
+                font-size: 0.85rem;
+            }
+            
+            .sidebar-header h5 {
+                font-size: 1rem;
+            }
+            
+            .sidebar-tab i {
+                font-size: 1.3rem;
+            }
+            
+            /* Ensure tables are scrollable on mobile */
+            .table-responsive {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* Adjust button sizes for mobile */
+            .btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            
+            /* Adjust form controls for mobile */
+            .form-control,
+            .form-select {
+                padding: 10px 14px;
+                font-size: 0.95rem;
+            }
+            
+            /* Adjust card padding for mobile */
+            .card {
+                margin-bottom: 16px;
+            }
+            
+            .card-body {
+                padding: 16px;
+            }
+            
+            /* Adjust hero section for mobile */
+            .hero-section {
+                padding: 20px;
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+            
+            .content-panel {
+                padding: 8px;
+            }
+            
+            .intro-section {
+                padding: 16px 12px;
+            }
+            
+            .intro-section h2 {
+                font-size: 1.2rem;
+            }
+            
+            .intro-section h3 {
+                font-size: 1rem;
+            }
+            
+            .intro-section p,
+            .intro-section ul {
+                font-size: 0.9rem;
+            }
+            
+            .intro-section .component-item h4 {
+                font-size: 0.9rem;
+            }
+            
+            .intro-section .component-item p {
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .sidebar-tab i {
+                font-size: 1.2rem;
+            }
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .intro-section h2 {
+            color: #58a6ff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .intro-section h3 {
+            color: #7ee787;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .intro-section p {
+            color: #c9d1d9;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        
+        .intro-section ul {
+            color: #c9d1d9;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+        
+        .intro-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .intro-section .highlight-box {
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border: 1px solid #30363d;
+            border-left: 4px solid #58a6ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .intro-section .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .intro-section .component-item {
+            background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .intro-section .component-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border-color: #58a6ff;
+        }
+        
+        .intro-section .component-item h4 {
+            color: #58a6ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .intro-section .component-item p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>
@@ -291,13 +713,211 @@
         </div>
     </nav>
 
-    <div class="container my-5">
-        <div class="hero-section p-5 mb-5 rounded-4">
-            <div class="container-fluid py-4">
-                <h1 class="display-4 fw-bold mb-4">
-                    <i class="fas fa-database me-3 text-success"></i>
-                    Security Association Database (SAD)
-                </h1>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-nav">
+        <div class="sidebar-header">
+            <h5><i class="fas fa-bars me-2"></i>Navigation</h5>
+        </div>
+        <ul class="sidebar-tabs">
+            <li class="sidebar-tab active" data-tab="introduction">
+                <i class="fas fa-book"></i>
+                <span>Introduction</span>
+            </li>
+            <li class="sidebar-tab" data-tab="project-info">
+                <i class="fas fa-info-circle"></i>
+                <span>Project Info</span>
+            </li>
+            <li class="sidebar-tab" data-tab="simulation">
+                <i class="fas fa-desktop"></i>
+                <span>SAD Simulation</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Introduction Content Panel -->
+    <div id="introduction-panel" class="content-panel active">
+        <div class="container my-5">
+            <div class="intro-section">
+                <h2><i class="fas fa-book-open"></i>What is a SAD?</h2>
+                <p>
+                    A Security Association Database (SAD) is a critical data structure used in IPsec (Internet Protocol Security) implementations. 
+                    It stores all the parameters and cryptographic material needed to establish and maintain secure communication channels between network devices.
+                </p>
+                <p>
+                    In the context of IPsec, a Security Association (SA) represents a one-way logical connection that defines how data should be 
+                    protected as it travels across a network. The SAD acts as a repository that holds all active SAs, allowing network devices 
+                    to quickly look up the security parameters needed to encrypt, decrypt, authenticate, and verify IP packets.
+                </p>
+                <div class="highlight-box">
+                    <p><strong><i class="fas fa-info-circle me-2"></i>Key Concept:</strong> 
+                    Each Security Association is uniquely identified by three parameters: the Security Parameters Index (SPI), 
+                    the destination IP address, and the security protocol (ESP or AH). Together, these form the "selector" that 
+                    allows the SAD to retrieve the correct security parameters for processing packets.</p>
+                </div>
+            </div>
+
+            <div class="intro-section">
+                <h2><i class="fas fa-question-circle"></i>Why SADs are Needed</h2>
+                <p>
+                    Security Association Databases serve several critical functions in network security infrastructure:
+                </p>
+                <h3><i class="fas fa-lock"></i>Secure Tunnel Management</h3>
+                <p>
+                    SADs provide a centralized, organized way to manage all active secure tunnels. Without a SAD, network devices would have no 
+                    efficient method to track which encryption keys, algorithms, and parameters to use for each connection. The SAD enables 
+                    fast lookups based on incoming packet headers, ensuring that security processing doesn't become a performance bottleneck.
+                </p>
+                <h3><i class="fas fa-key"></i>Cryptographic Parameter Storage</h3>
+                <p>
+                    Each Security Association contains sensitive cryptographic material including encryption keys, authentication keys, 
+                    initialization vectors, and algorithm specifications. The SAD securely stores this information in memory, protecting it 
+                    from unauthorized access while making it readily available for high-speed packet processing.
+                </p>
+                <h3><i class="fas fa-exchange-alt"></i>Connection State Tracking</h3>
+                <p>
+                    SADs maintain state information for each secure connection, including sequence numbers for replay protection, lifetime 
+                    parameters for key rotation, and usage statistics. This state tracking is essential for maintaining the security and 
+                    reliability of IPsec tunnels over time.
+                </p>
+                <div class="highlight-box">
+                    <p><strong><i class="fas fa-lightbulb me-2"></i>Performance Consideration:</strong> 
+                    SADs are typically implemented using hash tables or other efficient data structures to enable O(1) or near-constant-time 
+                    lookups. This is crucial because every IPsec-protected packet requires a SAD lookup to determine how it should be processed.</p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Project Info Content Panel -->
+    <div id="project-info-panel" class="content-panel">
+        <div class="container my-5">
+            <div class="intro-section">
+                <h2><i class="fas fa-info-circle"></i>Project Description</h2>
+                <p>
+                    This Security Association Database (SAD) Simulation is an educational tool designed to help learners understand 
+                    the fundamental concepts of IPsec security associations through interactive, hands-on experience. Rather than 
+                    requiring complex network infrastructure or production VPN systems, this simulation provides a safe, accessible 
+                    environment where students and professionals can explore how SADs work in practice.
+                </p>
+                <p>
+                    The simulation implements a fully functional SAD management system that mirrors real-world IPsec implementations, 
+                    allowing users to create, view, search, and delete Security Associations while observing how the underlying code 
+                    operates. By combining practical operations with detailed code explanations, this project bridges the gap between 
+                    theoretical network security concepts and their actual implementation.
+                </p>
+                <div class="highlight-box">
+                    <p><strong><i class="fas fa-graduation-cap me-2"></i>Educational Focus:</strong> 
+                    This is a learning tool, not a production security system. While it accurately represents SAD concepts and 
+                    operations, it uses simplified cryptographic implementations and stores data in JSON format for educational 
+                    clarity rather than production-grade security.</p>
+                </div>
+            </div>
+
+            <div class="intro-section">
+                <h2><i class="fas fa-bullseye"></i>Project Aim</h2>
+                <p>
+                    The primary aim of this project is to provide hands-on, practical learning experiences for understanding IPsec 
+                    Security Association management. By interacting with a working SAD implementation, users can:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Visualize Abstract Concepts:</strong> See how theoretical IPsec concepts like SPIs, encryption algorithms, 
+                        and authentication mechanisms translate into concrete data structures and operations.
+                    </li>
+                    <li>
+                        <strong>Understand Data Flow:</strong> Follow the complete lifecycle of a Security Association from creation 
+                        through storage, retrieval, and deletion, understanding how each operation affects the SAD.
+                    </li>
+                    <li>
+                        <strong>Learn Through Experimentation:</strong> Safely experiment with different SA configurations, search 
+                        patterns, and operations without the risk of disrupting real network infrastructure.
+                    </li>
+                    <li>
+                        <strong>Connect Theory to Practice:</strong> Bridge the gap between textbook descriptions of IPsec and the 
+                        actual code that implements these security mechanisms in real systems.
+                    </li>
+                </ul>
+                <p>
+                    By achieving these goals, the project empowers learners to move beyond passive reading about network security 
+                    to active engagement with the systems and code that make secure communications possible.
+                </p>
+            </div>
+
+            <div class="intro-section">
+                <h2><i class="fas fa-tasks"></i>Project Objectives</h2>
+                <p>
+                    This simulation is designed to accomplish specific learning objectives through its interactive features:
+                </p>
+                <h3><i class="fas fa-edit"></i>Demonstrate CRUD Operations on Security Associations</h3>
+                <p>
+                    The simulation provides complete Create, Read, Update, and Delete functionality for Security Associations, 
+                    allowing users to:
+                </p>
+                <ul>
+                    <li><strong>Create:</strong> Add new SAs with custom SPIs, destination IPs, and protocol selections</li>
+                    <li><strong>Read:</strong> View all stored SAs with their complete parameter sets including encryption and authentication details</li>
+                    <li><strong>Search:</strong> Query the SAD using various filters (SPI, destination IP, protocol) to understand lookup mechanisms</li>
+                    <li><strong>Delete:</strong> Remove SAs from the database with confirmation dialogs that display full SA details</li>
+                </ul>
+                
+                <h3><i class="fas fa-eye"></i>Visualize Security Association Parameters</h3>
+                <p>
+                    Each Security Association is displayed with all its critical parameters clearly labeled and explained:
+                </p>
+                <ul>
+                    <li>Security Parameters Index (SPI) - the unique identifier</li>
+                    <li>Destination IP Address - the remote endpoint</li>
+                    <li>IPsec Protocol - ESP or AH selection</li>
+                    <li>Encryption Algorithm - the cipher used (e.g., AES-256-CBC)</li>
+                    <li>Encryption Key - the cryptographic key material</li>
+                    <li>Authentication Algorithm - the integrity mechanism (e.g., HMAC-SHA256)</li>
+                    <li>Authentication Key - the authentication key material</li>
+                </ul>
+                <p>
+                    This comprehensive visualization helps users understand what information a real SAD must maintain for each 
+                    secure tunnel.
+                </p>
+
+                <h3><i class="fas fa-code"></i>Provide Interactive Code Examples</h3>
+                <p>
+                    The "View Code Functions" section presents the actual TypeScript implementation of each SAD operation with 
+                    detailed inline comments explaining:
+                </p>
+                <ul>
+                    <li>How SPI uniqueness is validated before creating new SAs</li>
+                    <li>The process of generating cryptographic keys</li>
+                    <li>How the SAD data structure stores and indexes Security Associations</li>
+                    <li>The implementation of search and filter operations</li>
+                    <li>How data persistence is handled through JSON storage</li>
+                </ul>
+                <p>
+                    By reading and understanding this code, users gain insight into how production IPsec implementations manage 
+                    their Security Association Databases.
+                </p>
+
+                <h3><i class="fas fa-database"></i>Illustrate Data Persistence</h3>
+                <p>
+                    The simulation demonstrates how SADs persist across sessions by storing data in a JSON file. This shows users 
+                    that Security Associations aren't just ephemeral memory structures - they must be reliably stored and retrieved 
+                    to maintain secure tunnels across system restarts and network interruptions.
+                </p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- SAD Simulation Content Panel -->
+    <div id="simulation-panel" class="content-panel">
+        <div class="container my-5">
+            <div class="hero-section p-5 mb-5 rounded-4">
+                <div class="container-fluid py-4">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-database me-3 text-success"></i>
+                        Security Association Database (SAD)
+                    </h1>
                 <p class="col-md-10 fs-5 mb-4">This project provides an interactive simulation of a Security Association Database (SAD), a fundamental component in IPsec-based Virtual Private Networks (VPNs). It demonstrates how a network device stores and manages the parameters required for secure communication channels.</p>
                 <div class="row">
                     <div class="col-md-6">
@@ -660,6 +1280,8 @@ const newSA: SecurityAssociation = {
             </div>
         </div>
     </div>
+    </div>
+    <!-- End SAD Simulation Content Panel -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -985,8 +1607,132 @@ const newSA: SecurityAssociation = {
             }, 5000);
         }
 
-        // Initialize - show add section by default
+        // Tab Switching Functionality
+        
+        /**
+         * Initialize tab navigation system
+         * Sets up event listeners on all sidebar tabs and displays default tab
+         */
+        function initializeTabs() {
+            try {
+                const tabs = document.querySelectorAll('.sidebar-tab');
+                
+                if (tabs.length === 0) {
+                    console.warn('No sidebar tabs found');
+                    return;
+                }
+                
+                // Attach click event listeners to all tabs
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const tabName = this.getAttribute('data-tab');
+                        if (tabName) {
+                            switchTab(tabName);
+                        }
+                    });
+                });
+                
+                // Set introduction as default active tab
+                switchTab('introduction');
+                
+            } catch (error) {
+                console.error('Failed to initialize tabs:', error);
+                // Fallback to showing simulation content
+                showContentPanel('simulation');
+            }
+        }
+        
+        /**
+         * Switch to a specific tab
+         * @param {string} tabName - The name of the tab to switch to (matches data-tab attribute)
+         */
+        function switchTab(tabName) {
+            try {
+                const tabElement = document.querySelector(`.sidebar-tab[data-tab="${tabName}"]`);
+                
+                if (!tabElement) {
+                    console.error(`Tab element not found: ${tabName}`);
+                    return;
+                }
+                
+                // Update active tab styling
+                updateActiveTab(tabElement);
+                
+                // Hide all content panels
+                hideAllPanels();
+                
+                // Show selected content panel
+                showContentPanel(tabName);
+                
+            } catch (error) {
+                console.error(`Failed to switch tab to ${tabName}:`, error);
+            }
+        }
+        
+        /**
+         * Update active tab visual state
+         * Removes active class from all tabs and adds it to the selected tab
+         * @param {HTMLElement} activeTabElement - The tab element to mark as active
+         */
+        function updateActiveTab(activeTabElement) {
+            try {
+                // Remove active class from all tabs
+                const allTabs = document.querySelectorAll('.sidebar-tab');
+                allTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Add active class to selected tab
+                activeTabElement.classList.add('active');
+                
+            } catch (error) {
+                console.error('Failed to update active tab:', error);
+            }
+        }
+        
+        /**
+         * Show specific content panel
+         * @param {string} panelName - The name of the panel to show (matches data-tab value)
+         */
+        function showContentPanel(panelName) {
+            try {
+                const panelId = `${panelName}-panel`;
+                const panel = document.getElementById(panelId);
+                
+                if (!panel) {
+                    console.error(`Content panel not found: ${panelId}`);
+                    return;
+                }
+                
+                panel.classList.add('active');
+                
+                // If switching to simulation tab, ensure add section is shown by default
+                if (panelName === 'simulation') {
+                    showSection('add');
+                }
+                
+            } catch (error) {
+                console.error(`Failed to show content panel ${panelName}:`, error);
+            }
+        }
+        
+        /**
+         * Hide all content panels
+         */
+        function hideAllPanels() {
+            try {
+                const allPanels = document.querySelectorAll('.content-panel');
+                allPanels.forEach(panel => {
+                    panel.classList.remove('active');
+                });
+            } catch (error) {
+                console.error('Failed to hide all panels:', error);
+            }
+        }
+
+        // Initialize - show add section by default and set up tabs
         document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
             showSection('add');
         });
     </script>

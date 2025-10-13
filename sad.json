@@ -46,5 +46,65 @@
       "authenticationAlgorithm": "HMAC-SHA256",
       "authenticationKey": "auth-key-72y8oey94uf"
     }
+  ],
+  [
+    77777,
+    {
+      "spi": 77777,
+      "destinationIP": "172.16.0.1",
+      "protocol": "AH",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-dm48xv2vjtn",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-7r1f7av49wc"
+    }
+  ],
+  [
+    44444,
+    {
+      "spi": 44444,
+      "destinationIP": "10.10.10.1",
+      "protocol": "ESP",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-3g2yji5gn87",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-3nii8r7880g"
+    }
+  ],
+  [
+    88888,
+    {
+      "spi": 88888,
+      "destinationIP": "192.168.50.1",
+      "protocol": "ESP",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-4h6u8n0935o",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-5yd5ku234nm"
+    }
+  ],
+  [
+    29,
+    {
+      "spi": 29,
+      "destinationIP": "243.343.5.111",
+      "protocol": "AH",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-f0qt2yr6gk6",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-dn51s0ipcrc"
+    }
+  ],
+  [
+    82,
+    {
+      "spi": 82,
+      "destinationIP": "223.343.6.998",
+      "protocol": "AH",
+      "encryptionAlgorithm": "AES-256-CBC",
+      "encryptionKey": "enc-key-v9f6tt76n7",
+      "authenticationAlgorithm": "HMAC-SHA256",
+      "authenticationKey": "auth-key-aik2xuyff1"
+    }
   ]
 ]
